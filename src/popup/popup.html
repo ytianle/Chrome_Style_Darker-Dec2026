@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Style Darker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="../../icons/icon32.png" alt="" class="brand-icon" />
+        <div class="brand-text">
+          <span class="brand-title">Style Darker</span>
+          <span class="brand-sub" data-i18n="subtitle">Smart Adaptive Dark Mode</span>
+        </div>
+      </div>
+      <label class="switch" title="Global Toggle">
+        <input type="checkbox" id="globalToggle" />
+        <span class="slider-round"></span>
+      </label>
+    </header>
+
+    <section class="site-card" id="siteCard">
+      <div class="site-header">
+        <div class="site-info">
+          <span class="site-host" id="siteHost">—</span>
+          <span class="status-pill" id="statusPill">
+            <span class="status-dot"></span>
+            <span id="statusText">Checking...</span>
+          </span>
+        </div>
+        <button class="btn-ghost btn-xs hidden" id="resetSiteBtn" data-i18n="resetSite">Reset Site</button>
+      </div>
+
+      <div class="mode-grid" id="modeControl">
+        <button class="mode-btn" data-mode="auto">
+          <span class="mode-title" data-i18n="modeAuto">Smart Auto</span>
+          <span class="mode-desc" data-i18n="modeAutoDesc">Native first</span>
+        </button>
+        <button class="mode-btn" data-mode="native-only">
+          <span class="mode-title" data-i18n="modeNative">Native Only</span>
+          <span class="mode-desc" data-i18n="modeNativeDesc">Built-in dark</span>
+        </button>
+        <button class="mode-btn" data-mode="force-optimize">
+          <span class="mode-title" data-i18n="modeForce">Optimize</span>
+          <span class="mode-desc" data-i18n="modeForceDesc">Custom theme</span>
+        </button>
+        <button class="mode-btn" data-mode="off">
+          <span class="mode-title" data-i18n="modeOff">Off</span>
+          <span class="mode-desc" data-i18n="modeOffDesc">Original light</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="panel" id="tuningPanel">
+      <div class="panel-header">
+        <span class="panel-title" data-i18n="optimizerTitle">Auto-Optimizer Tuning</span>
+        <div class="scope-tabs" id="scopeTabs">
+          <button class="scope-tab active" data-scope="site" data-i18n="scopeSite">This Site</button>
+          <button class="scope-tab" data-scope="global" data-i18n="scopeGlobal">Global</button>
+        </div>
+      </div>
+
+      <div class="row-group">
+        <label class="row-label" data-i18n="engineLabel">Engine</label>
+        <div class="segmented" id="engineControl">
+          <button class="seg-btn" data-engine="adaptive" data-i18n="engineAdaptive">Adaptive CSS</button>
+          <button class="seg-btn" data-engine="filter" data-i18n="engineFilter">Smart Filter</button>
+        </div>
+      </div>
+
+      <div class="row-group" id="presetGroup">
+        <label class="row-label" data-i18n="presetLabel">Theme Preset</label>
+        <div class="preset-grid" id="presetControl">
+          <button class="preset-chip" data-preset="obsidian">
+            <span class="swatch" style="background:#14161a; border-color:#2d333d"></span>
+            <span data-i18n="presetObsidian">Obsidian</span>
+          </button>
+          <button class="preset-chip" data-preset="midnight">
+            <span class="swatch" style="background:#0e141d; border-color:#273549"></span>
+            <span data-i18n="presetMidnight">Midnight</span>
+          </button>
+          <button class="preset-chip" data-preset="charcoal">
+            <span class="swatch" style="background:#1a1816; border-color:#3a342e"></span>
+            <span data-i18n="presetCharcoal">Charcoal</span>
+          </button>
+          <button class="preset-chip" data-preset="oled">
+            <span class="swatch" style="background:#000000; border-color:#252830"></span>
+            <span data-i18n="presetOled">OLED</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sliders">
+        <div class="slider-item">
+          <div class="slider-head">
+            <span data-i18n="brightness">Brightness</span>
+            <span class="slider-val" id="brightnessVal">100%</span>
+          </div>
+          <input type="range" id="brightnessSlider" min="75" max="120" step="1" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-head">
+            <span data-i18n="contrast">Contrast</span>
+            <span class="slider-val" id="contrastVal">100%</span>
+          </div>
+          <input type="range" id="contrastSlider" min="80" max="125" step="1" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-head">
+            <span data-i18n="warmth">Eye Care Warmth</span>
+            <span class="slider-val" id="warmthVal">0%</span>
+          </div>
+          <input type="range" id="warmthSlider" min="0" max="45" step="1" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-head">
+            <span data-i18n="dimImages">Image Brightness</span>
+            <span class="slider-val" id="dimImagesVal">92%</span>
+          </div>
+          <input type="range" id="dimImagesSlider" min="65" max="100" step="1" />
+        </div>
+      </div>
+
+      <div class="panel-footer">
+        <button class="btn-ghost btn-xs" id="resetTuningBtn" data-i18n="resetDefaults">Reset Defaults</button>
+      </div>
+    </section>
+
+    <section class="rules-section">
+      <button class="rules-toggle" id="rulesToggleBtn">
+        <span id="rulesSummary">0 custom site rules</span>
+        <span class="chevron" id="rulesChevron">▾</span>
+      </button>
+      <div class="rules-list hidden" id="rulesList"></div>
+    </section>
+  </div>
+
+  <script src="../shared/constants.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

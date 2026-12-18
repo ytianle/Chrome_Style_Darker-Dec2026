@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Style Darker — Smart Adaptive Dark Mode",
+  "short_name": "Style Darker",
+  "version": "1.0.0",
+  "description": "Automatically enables native dark mode on supported sites and synthesizes an optimized dark theme on sites without one.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Style Darker",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "src/shared/constants.js",
+        "src/shared/color-engine.js",
+        "src/content/native-detector.js",
+        "src/content/css-transformer.js",
+        "src/content/main.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}
